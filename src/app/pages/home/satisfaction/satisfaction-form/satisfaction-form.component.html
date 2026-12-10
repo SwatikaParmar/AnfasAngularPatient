@@ -67,6 +67,7 @@
                 <div class="col-12 col-md-4 mb-3">
                   <label class="form-label">{{ data?.satisfactionLabel?.fields?.ageBracket }}:</label>
                   <select class="form-select" formControlName="ageBracket">
+                    <option value="" disabled>{{ 'SELECT_AGE_BRACKET' | translate }}</option>
                     <option *ngFor="let age of ageOptions" [value]="age.code">{{ age.label }}</option>
                   </select>
                 </div>
@@ -128,10 +129,10 @@
 
           <div class="mt-4" [formGroup]="commentsFG">
             <p>{{ getCommentLabel('C1') }}</p>
-            <textarea class="form-control" formControlName="C1" rows="3"></textarea>
+            <textarea class="form-control" formControlName="C1" rows="3" [placeholder]="'ENTER_COMMENT' | translate"></textarea>
 
             <p class="mt-3">{{ getCommentLabel('C2') }}</p>
-            <textarea class="form-control" formControlName="C2" rows="3"></textarea>
+            <textarea class="form-control" formControlName="C2" rows="3" [placeholder]="'ENTER_COMMENT' | translate"></textarea>
           </div>
 
 
