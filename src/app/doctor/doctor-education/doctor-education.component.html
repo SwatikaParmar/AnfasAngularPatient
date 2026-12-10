@@ -45,7 +45,7 @@
                                                     <img *ngIf="item.contentUrl; else noUrl"
                                                         [src]="rootUrl + item.contentUrl" alt="Content" width="50"
                                                         height="50">
-                                                    <ng-template #noUrl>N/A</ng-template>
+                                                    <ng-template #noUrl>{{ 'N_A' | translate }}</ng-template>
                                                 </td> -->
 
                                      
