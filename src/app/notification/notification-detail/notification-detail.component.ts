@@ -4,9 +4,10 @@ import { Location } from '@angular/common';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-notification-detail',
-  templateUrl: './notification-detail.component.html',
-  styleUrls: ['./notification-detail.component.css']
+    selector: 'app-notification-detail',
+    templateUrl: './notification-detail.component.html',
+    styleUrls: ['./notification-detail.component.css'],
+    standalone: false
 })
 export class NotificationDetailComponent implements OnInit {
   detail: any = {};

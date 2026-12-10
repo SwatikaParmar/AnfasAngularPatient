@@ -8,9 +8,10 @@ import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup } from '@angular/forms';
 @Component({
-  selector: 'app-doctor-weight',
-  templateUrl: './doctor-weight.component.html',
-  styleUrls: ['./doctor-weight.component.css']
+    selector: 'app-doctor-weight',
+    templateUrl: './doctor-weight.component.html',
+    styleUrls: ['./doctor-weight.component.css'],
+    standalone: false
 })
 export class DoctorWeightComponent {
  page: number = 0;

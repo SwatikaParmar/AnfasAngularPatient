@@ -8,9 +8,10 @@ import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup } from '@angular/forms';
 @Component({
-  selector: 'app-doctor-bloodsugar',
-  templateUrl: './doctor-bloodsugar.component.html',
-  styleUrls: ['./doctor-bloodsugar.component.css']
+    selector: 'app-doctor-bloodsugar',
+    templateUrl: './doctor-bloodsugar.component.html',
+    styleUrls: ['./doctor-bloodsugar.component.css'],
+    standalone: false
 })
 export class DoctorBloodsugarComponent {
  page: number = 0;

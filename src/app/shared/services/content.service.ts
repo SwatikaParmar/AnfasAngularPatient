@@ -184,6 +184,10 @@ return this.http.post<any>(environment.apiUrl + ApiEndPoint.patientAssign,data)
     return this.http.get<any>(environment.apiUrl + ApiEndPoint.requestType + '?mrn=' +mrn)
   }
 
+  getMedicalReportTypes() {
+    return this.http.get<any>(environment.apiUrl + ApiEndPoint.medicalReportTypes);
+  }
+
   getRequestLists(data: any) {
   let url = `${environment.apiUrl}${ApiEndPoint.requestList}?pageNumber=${data.pageNumber}&pageSize=${data.pageSize}`;
 
@@ -212,6 +216,10 @@ if (mrn) {
   
     if (data.requestTypeId) {
     url += `&requestTypeId=${data.requestTypeId}`;
+  }
+
+  if (data.medicalReportTypeId != null && data.medicalReportTypeId !== '') {
+    url += `&medicalReportTypeId=${encodeURIComponent(data.medicalReportTypeId)}`;
   }
 
   
@@ -246,14 +254,15 @@ getRequestList(data: any) {
     url += `&statusId=${data.statusId}`;
   }
 
-  
-    if (data.requestTypeId) {
+  if (data.requestTypeId) {
     url += `&requestTypeId=${data.requestTypeId}`;
   }
 
-  
-  
-    if (data.code) {
+  if (data.medicalReportTypeId != null && data.medicalReportTypeId !== '') {
+    url += `&medicalReportTypeId=${encodeURIComponent(data.medicalReportTypeId)}`;
+  }
+
+  if (data.code) {
     url += `&careProviderCode=${data.code}`;
   }
   return this.http.get<any>(url);

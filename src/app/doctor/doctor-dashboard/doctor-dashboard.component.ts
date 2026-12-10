@@ -4,9 +4,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-doctor-dashboard',
-  templateUrl: './doctor-dashboard.component.html',
-  styleUrls: ['./doctor-dashboard.component.css']
+    selector: 'app-doctor-dashboard',
+    templateUrl: './doctor-dashboard.component.html',
+    styleUrls: ['./doctor-dashboard.component.css'],
+    standalone: false
 })
 export class DoctorDashboardComponent {
 images: any;

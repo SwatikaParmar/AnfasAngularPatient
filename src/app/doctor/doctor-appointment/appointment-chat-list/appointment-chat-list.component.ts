@@ -7,9 +7,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-appointment-chat-list',
-  templateUrl: './appointment-chat-list.component.html',
-  styleUrls: ['./appointment-chat-list.component.css']
+    selector: 'app-appointment-chat-list',
+    templateUrl: './appointment-chat-list.component.html',
+    styleUrls: ['./appointment-chat-list.component.css'],
+    standalone: false
 })
 export class AppointmentChatListComponent {
   senderId: string = '';

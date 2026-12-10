@@ -7,9 +7,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-complaint-chat',
-  templateUrl: './complaint-chat.component.html',
-  styleUrls: ['./complaint-chat.component.css']
+    selector: 'app-complaint-chat',
+    templateUrl: './complaint-chat.component.html',
+    styleUrls: ['./complaint-chat.component.css'],
+    standalone: false
 })
 export class ComplaintChatComponent {
   rootUrl: any;

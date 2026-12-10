@@ -8,7 +8,8 @@ import { ToastrService } from 'ngx-toastr';
 @Component({
     selector: 'app-patient-consent',
     templateUrl: './patient-consent.component.html',
-    styleUrls: ['./patient-consent.component.css']
+    styleUrls: ['./patient-consent.component.css'],
+    standalone: false
 })
 export class PatientConsentComponent {
     Mrn: string = '';

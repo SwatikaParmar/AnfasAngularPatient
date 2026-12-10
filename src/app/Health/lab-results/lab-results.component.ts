@@ -6,9 +6,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-lab-results',
-  templateUrl: './lab-results.component.html',
-  styleUrls: ['./lab-results.component.css']
+    selector: 'app-lab-results',
+    templateUrl: './lab-results.component.html',
+    styleUrls: ['./lab-results.component.css'],
+    standalone: false
 })
 export class LabResultsComponent {
   page: number = 0;

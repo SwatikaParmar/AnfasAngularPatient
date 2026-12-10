@@ -7,9 +7,10 @@ import { environment } from 'src/environments/environment';
 import { Location } from '@angular/common';
 import { FormBuilder } from '@angular/forms';
 @Component({
-  selector: 'app-xray-report',
-  templateUrl: './xray-report.component.html',
-  styleUrls: ['./xray-report.component.css']
+    selector: 'app-xray-report',
+    templateUrl: './xray-report.component.html',
+    styleUrls: ['./xray-report.component.css'],
+    standalone: false
 })
 export class XrayReportComponent {
 page: number = 0;

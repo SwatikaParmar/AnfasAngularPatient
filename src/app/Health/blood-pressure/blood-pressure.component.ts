@@ -8,9 +8,10 @@ import { Location } from '@angular/common';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-blood-pressure',
-  templateUrl: './blood-pressure.component.html',
-  styleUrls: ['./blood-pressure.component.css']
+    selector: 'app-blood-pressure',
+    templateUrl: './blood-pressure.component.html',
+    styleUrls: ['./blood-pressure.component.css'],
+    standalone: false
 })
 export class BloodPressureComponent {
  page: number = 0;

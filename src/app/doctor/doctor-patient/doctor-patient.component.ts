@@ -6,9 +6,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 import { Location } from '@angular/common';
 @Component({
-  selector: 'app-doctor-patient',
-  templateUrl: './doctor-patient.component.html',
-  styleUrls: ['./doctor-patient.component.css']
+    selector: 'app-doctor-patient',
+    templateUrl: './doctor-patient.component.html',
+    styleUrls: ['./doctor-patient.component.css'],
+    standalone: false
 })
 export class DoctorPatientComponent {
  page: number = 0;

@@ -10,9 +10,10 @@ import { Location } from '@angular/common';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-satisfaction-form',
-  templateUrl: './satisfaction-form.component.html',
-  styleUrls: ['./satisfaction-form.component.css']
+    selector: 'app-satisfaction-form',
+    templateUrl: './satisfaction-form.component.html',
+    styleUrls: ['./satisfaction-form.component.css'],
+    standalone: false
 })
 export class SatisfactionFormComponent implements OnInit {
 

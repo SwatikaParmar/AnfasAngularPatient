@@ -9,9 +9,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { Location } from '@angular/common';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-monthly-satisfaction-form',
-  templateUrl: './monthly-satisfaction-form.component.html',
-  styleUrls: ['./monthly-satisfaction-form.component.css']
+    selector: 'app-monthly-satisfaction-form',
+    templateUrl: './monthly-satisfaction-form.component.html',
+    styleUrls: ['./monthly-satisfaction-form.component.css'],
+    standalone: false
 })
 export class MonthlySatisfactionFormComponent {
 

@@ -7,9 +7,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-history-chat',
-  templateUrl: './history-chat.component.html',
-  styleUrls: ['./history-chat.component.css']
+    selector: 'app-history-chat',
+    templateUrl: './history-chat.component.html',
+    styleUrls: ['./history-chat.component.css'],
+    standalone: false
 })
 export class HistoryChatComponent {
   senderId: string = '';

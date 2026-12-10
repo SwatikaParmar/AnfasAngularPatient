@@ -5,9 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-complaint-list-doctor',
-  templateUrl: './complaint-list-doctor.component.html',
-  styleUrls: ['./complaint-list-doctor.component.css']
+    selector: 'app-complaint-list-doctor',
+    templateUrl: './complaint-list-doctor.component.html',
+    styleUrls: ['./complaint-list-doctor.component.css'],
+    standalone: false
 })
 export class ComplaintListDoctorComponent {
 page: number = 0;

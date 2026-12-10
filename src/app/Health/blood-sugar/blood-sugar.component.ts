@@ -8,9 +8,10 @@ import { Location } from '@angular/common';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 declare var bootstrap: any; // Add at the top if not already declared
 @Component({
-  selector: 'app-blood-sugar',
-  templateUrl: './blood-sugar.component.html',
-  styleUrls: ['./blood-sugar.component.css']
+    selector: 'app-blood-sugar',
+    templateUrl: './blood-sugar.component.html',
+    styleUrls: ['./blood-sugar.component.css'],
+    standalone: false
 })
 export class BloodSugarComponent {
   page: number = 0;

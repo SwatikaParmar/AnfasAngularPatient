@@ -7,9 +7,10 @@ import { environment } from 'src/environments/environment';
 import { Location } from '@angular/common';
 
 @Component({
-  selector: 'app-steps',
-  templateUrl: './steps.component.html',
-  styleUrls: ['./steps.component.css']
+    selector: 'app-steps',
+    templateUrl: './steps.component.html',
+    styleUrls: ['./steps.component.css'],
+    standalone: false
 })
 export class StepsComponent {
   page: number = 0;

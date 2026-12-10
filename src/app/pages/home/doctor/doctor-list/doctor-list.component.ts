@@ -7,9 +7,10 @@ import { environment } from 'src/environments/environment';
 import { Location } from '@angular/common';
 
 @Component({
-  selector: 'app-doctor-list',
-  templateUrl: './doctor-list.component.html',
-  styleUrls: ['./doctor-list.component.css']
+    selector: 'app-doctor-list',
+    templateUrl: './doctor-list.component.html',
+    styleUrls: ['./doctor-list.component.css'],
+    standalone: false
 })
 export class DoctorListComponent {
   page: number = 1;

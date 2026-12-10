@@ -10,9 +10,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { LanguageSwitcherServiceService } from 'src/app/shared/services/language-switcher.service.service';
 import { MessagingService } from 'src/app/shared/services/messaging-service';
 @Component({
-  selector: 'app-doctor-login',
-  templateUrl: './doctor-login.component.html',
-  styleUrls: ['./doctor-login.component.css']
+    selector: 'app-doctor-login',
+    templateUrl: './doctor-login.component.html',
+    styleUrls: ['./doctor-login.component.css'],
+    standalone: false
 })
 export class DoctorLoginComponent {
 loginForm!: FormGroup;

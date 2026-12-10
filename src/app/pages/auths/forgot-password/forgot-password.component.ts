@@ -8,9 +8,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { LanguageSwitcherServiceService } from 'src/app/shared/services/language-switcher.service.service';
 
 @Component({
-  selector: 'app-forgot-password',
-  templateUrl: './forgot-password.component.html',
-  styleUrls: ['./forgot-password.component.css']
+    selector: 'app-forgot-password',
+    templateUrl: './forgot-password.component.html',
+    styleUrls: ['./forgot-password.component.css'],
+    standalone: false
 })
 export class ForgotPasswordComponent implements OnInit {
   form!: FormGroup;

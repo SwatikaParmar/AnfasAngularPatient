@@ -6,9 +6,8 @@ import { HomeComponent } from './home.component';
 import { HomeRoutingModule } from './home-routing.module';
 import { NgxSpinnerModule } from 'ngx-spinner';
 
-import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpLoaderFactory } from 'src/app/app.module';
-import { HttpClient } from '@angular/common/http';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LayoutModule } from 'src/app/layouts/layout.module';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { VisitListComponent } from './visit/visit-list/visit-list.component';
 import { ComplaintListComponent } from './complaint/complaint-list/complaint-list.component';
@@ -81,10 +80,6 @@ import { DoctorReqstComponent } from 'src/app/doctor/doctor-reqst/doctor-reqst.c
 import { MonthlySatisfactionFormComponent } from './satisfaction/monthly-satisfaction-form/monthly-satisfaction-form.component';
 import { DoctorAdminEducationComponent } from 'src/app/doctor/doctor-admin-education/doctor-admin-education.component';
 import { DoctorAdminEducationDetailComponent } from 'src/app/doctor/doctor-admin-education-detail/doctor-admin-education-detail.component';
-// export function HttpLoaderFactory(http: HttpClient): TranslateHttpLoader {
-//   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
-// }
-
 @NgModule({
   declarations: [
     HomeComponent,
@@ -167,13 +162,8 @@ import { DoctorAdminEducationDetailComponent } from 'src/app/doctor/doctor-admin
     MatFormFieldModule,
     MatNativeDateModule,
     MatInputModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient]
-      }
-    })
+    LayoutModule,
+    TranslatePipe
   ],
   providers: [
     { provide: DateAdapter, useClass: CustomDateAdapter }, // Override default DateAdapter

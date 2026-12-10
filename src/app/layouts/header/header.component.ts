@@ -3,9 +3,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { LanguageSwitcherServiceService } from 'src/app/shared/services/language-switcher.service.service';
 
 @Component({
-  selector: 'app-header',
-  templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+    selector: 'app-header',
+    templateUrl: './header.component.html',
+    styleUrls: ['./header.component.css'],
+    standalone: false
 })
 export class HeaderComponent implements OnInit {
   @Output() toggleMenuSidebar: EventEmitter<any> = new EventEmitter<any>();

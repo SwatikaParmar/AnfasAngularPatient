@@ -10,9 +10,10 @@ import { TranslateService } from '@ngx-translate/core';
 declare var bootstrap: any;  // Declare bootstrap for TypeScript
 
 @Component({
-  selector: 'app-heart-rate',
-  templateUrl: './heart-rate.component.html',
-  styleUrls: ['./heart-rate.component.css']
+    selector: 'app-heart-rate',
+    templateUrl: './heart-rate.component.html',
+    styleUrls: ['./heart-rate.component.css'],
+    standalone: false
 })
 export class HeartRateComponent {
   page: number = 0;
@@ -47,7 +48,7 @@ imageFile: File | null = null;
     private route: ActivatedRoute,
     private _location: Location,
     private fb: FormBuilder
-  ) {  this.isArabic = this.translate.currentLang === 'ar';}
+  ) {  this.isArabic = this.translate.currentLang() === 'ar';}
 
   ngOnInit(): void {
     this.rootUrl = environment.rootPathUrl;

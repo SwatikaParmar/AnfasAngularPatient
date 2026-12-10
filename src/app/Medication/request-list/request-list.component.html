@@ -17,19 +17,24 @@
 
         <div class="row g-3 align-items-end">
 
-        
-          <!-- From Date -->
-           <div class="col-md-3">
-  <label class="form-label">{{ 'REQUEST_TYPE' | translate }}</label>
-  <select
-    class="form-select"
-    [(ngModel)]="selectedRequestType"
-    (change)="onFilterChange()"
-  >
-    <option value="">{{ 'ALL' | translate }}</option>
-
-              <option *ngFor="let type of reqstTypeList" [value]="type.requestTypeID">
+          <div class="col-md-3">
+            <label for="requestTypeFilter" class="form-label">{{ 'REQUEST_TYPE' | translate }}</label>
+            <select id="requestTypeFilter" class="form-select" [ngModel]="selectedRequestType"
+              (ngModelChange)="onRequestTypeFilterChange($event)">
+              <option value="">{{ 'ALL' | translate }}</option>
+              <option *ngFor="let type of reqstTypeList" [ngValue]="type.requestTypeID ?? type.requestTypeId">
                 {{ type.requestTypeName }}
+              </option>
+            </select>
+          </div>
+
+          <div *ngIf="showMedicalReportTypeFilter" class="col-md-3">
+            <label for="medicalReportTypeFilter" class="form-label">{{ 'MEDICAL_REPORT_TYPE' | translate }}</label>
+            <select id="medicalReportTypeFilter" class="form-select" [(ngModel)]="selectedMedicalReportType"
+              (ngModelChange)="onFilterChange()" [disabled]="medicalReportTypesLoading">
+              <option value="">{{ 'ALL' | translate }}</option>
+              <option *ngFor="let type of medicalReportTypeList" [ngValue]="getMedicalReportTypeId(type)">
+                {{ getMedicalReportTypeName(type) }}
               </option>
             </select>
           </div>
@@ -93,6 +98,7 @@
                   <th class="p-3 text-sm font-semibold">{{ 'MRN' | translate}}</th>
                   <th class="p-3 text-sm font-semibold">{{ 'PATIENT_NAME' | translate }}</th>
                   <th class="p-3 text-sm font-semibold">{{ 'REQUEST_TYPE' | translate }}</th>
+                  <th class="p-3 text-sm font-semibold">{{ 'MEDICAL_REPORT_TYPE' | translate }}</th>
                   <th class="p-3 text-sm font-semibold">{{ 'STATUS' | translate }}</th>
                   <th class="p-3 text-sm font-semibold">{{ 'ACTION' | translate }}</th>
                 </tr>
@@ -111,6 +117,7 @@
                     }}
                   </td>
                   <td class="p-3 text-sm">{{ item.requestTypeName || '--' }}</td>
+                  <td class="p-3 text-sm">{{ item.medicalReportTypeName?.trim() || '-' }}</td>
                   <td class="p-3 text-sm" [ngStyle]="{ 'color': getStatusColor(item.statusId) }">{{ item.status || '--'
                     }}</td>
                   <td class="p-3 text-sm">

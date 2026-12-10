@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
-  root: "https://swagger.amchealthgroup.com/",
-  apiUrl: "https://swagger.amchealthgroup.com/",
-  rootPathUrl: "https://swagger.amchealthgroup.com/",
+  root: "http://172.168.1.12:5001/",
+  apiUrl: "http://172.168.1.12:5001/",
+  rootPathUrl: "http://172.168.1.12:5001/",
 };
 

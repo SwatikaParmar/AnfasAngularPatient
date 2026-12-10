@@ -6,9 +6,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-history-list',
-  templateUrl: './history-list.component.html',
-  styleUrls: ['./history-list.component.css']
+    selector: 'app-history-list',
+    templateUrl: './history-list.component.html',
+    styleUrls: ['./history-list.component.css'],
+    standalone: false
 })
 export class HistoryListComponent {
   page: number = 0;
@@ -31,7 +32,7 @@ export class HistoryListComponent {
     private router: Router,
     private route: ActivatedRoute,
     private translateService: TranslateService,
-  ) { this.isArabic = this.translateService.currentLang === 'ar'; }
+  ) { this.isArabic = this.translateService.currentLang() === 'ar'; }
 
   ngOnInit(): void {
     this.rootUrl = environment.rootPathUrl;

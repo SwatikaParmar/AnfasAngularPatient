@@ -5,9 +5,10 @@ import { LanguageSwitcherServiceService } from './shared/services/language-switc
 import { MessagingService } from './shared/services/messaging-service';
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.css'],
+    standalone: false
 })
 export class AppComponent {
   title = 'Anfas';
@@ -20,7 +21,7 @@ export class AppComponent {
     private router: Router,
       private messagingService: MessagingService,
   ) {
-    this.translateService.setDefaultLang(this.currentLanguage);
+    this.translateService.setFallbackLang(this.currentLanguage);
     this.languageService.language$.subscribe(lang => {
       this.currentLanguage = lang;
       this.translateService.use(lang);

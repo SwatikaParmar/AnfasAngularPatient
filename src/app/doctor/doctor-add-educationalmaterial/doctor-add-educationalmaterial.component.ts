@@ -7,9 +7,10 @@ import { environment } from 'src/environments/environment';
 import { Location } from '@angular/common';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 @Component({
-  selector: 'app-doctor-add-educationalmaterial',
-  templateUrl: './doctor-add-educationalmaterial.component.html',
-  styleUrls: ['./doctor-add-educationalmaterial.component.css']
+    selector: 'app-doctor-add-educationalmaterial',
+    templateUrl: './doctor-add-educationalmaterial.component.html',
+    styleUrls: ['./doctor-add-educationalmaterial.component.css'],
+    standalone: false
 })
 export class DoctorAddEducationalmaterialComponent {
 

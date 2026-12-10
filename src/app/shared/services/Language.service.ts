@@ -13,6 +13,6 @@ export class LanguageService {
   }
 
   getCurrentLanguage(): string {
-    return this.translate.currentLang || 'en';
+    return this.translate.currentLang() || 'en';
   }
 }

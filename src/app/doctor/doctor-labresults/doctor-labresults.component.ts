@@ -8,9 +8,10 @@ import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup } from '@angular/forms';
 @Component({
-  selector: 'app-doctor-labresults',
-  templateUrl: './doctor-labresults.component.html',
-  styleUrls: ['./doctor-labresults.component.css']
+    selector: 'app-doctor-labresults',
+    templateUrl: './doctor-labresults.component.html',
+    styleUrls: ['./doctor-labresults.component.css'],
+    standalone: false
 })
 export class DoctorLabresultsComponent {
   patientVisitUId: any;

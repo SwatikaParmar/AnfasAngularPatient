@@ -2,15 +2,16 @@
   <section>
     <div class="content-body">
       <div class="container-fluid">
-        <form [formGroup]="requestForm" (ngSubmit)="onSubmit()">
           <div class="bg-gray-50 text-gray-800 font-sans" style="border-radius: 15px;">
             <div class="custom-container mx-auto p-3">
               <div class="d-flex flex-wrap align-items-center justify-content-between mb-2 px-2">
                 <!-- Back Arrow Button on the Left -->
                 <div class="me-auto">
-                  <button class="back-btn-left-circle d-flex align-items-center justify-content-center rounded-circle text-white"
+                  <button type="button" class="back-btn-left-circle d-flex align-items-center justify-content-center rounded-circle text-white"
+                      [attr.aria-label]="'ADD_REQUEST_GO_BACK' | translate"
                       (click)="backClicked()">
-                   <i class="fas fa-arrow-left" style="font-size: 13px; text-align: center; color: black;"></i>
+                   <i class="fas" [class.fa-arrow-right]="isArabicLanguage" [class.fa-arrow-left]="!isArabicLanguage"
+                      aria-hidden="true" style="font-size: 13px; text-align: center; color: black;"></i>
 
                   </button>
                 </div>
@@ -25,7 +26,7 @@
 
 
               <div class="container mt-4">
-  <form [formGroup]="requestForm" (ngSubmit)="onSubmit()">
+  <form [formGroup]="requestForm" (ngSubmit)="onSubmit()" [attr.lang]="currentLanguage">
     <div class="row mb-3">
       <!-- Request Type -->
       <div class="col-12 col-sm-6 col-md-4 mb-2">
@@ -38,8 +39,8 @@
           (change)="onRequestTypeChange()"
         >
           <option value="" disabled>{{ 'SELECT' | translate }}</option>
-          <option *ngFor="let type of requestTypeList" [value]="type.requestTypeID">
-            {{ type.requestTypeName }}
+          <option *ngFor="let type of requestTypeList" [value]="type.requestTypeID ?? type.requestTypeId">
+            {{ getRequestTypeName(type) }}
           </option>
         </select>
 
@@ -51,7 +52,73 @@
       </div>
     </div>
 
-    <!-- ✅ Companion fields -->
+    <!-- Medical report fields -->
+    <div class="row mb-3" *ngIf="showMedicalReportFields">
+      <div class="col-12 col-md-4 mb-3">
+        <label for="medicalReportTypeId" class="form-label">{{ 'MEDICAL_REPORT_TYPE' | translate }}</label>
+        <select id="medicalReportTypeId" class="form-select" formControlName="medicalReportTypeId">
+          <option value="" disabled>{{ 'SELECT_MEDICAL_REPORT_TYPE' | translate }}</option>
+          <option *ngFor="let type of medicalReportTypeList" [ngValue]="getMedicalReportTypeId(type)">
+            {{ getMedicalReportTypeName(type) }}
+          </option>
+        </select>
+        <div *ngIf="submitted && f['medicalReportTypeId'].errors" class="text-danger">
+          {{ 'MEDICAL_REPORT_TYPE_IS_REQUIRED' | translate }}
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4 mb-3">
+        <label for="applicantName" class="form-label">{{ 'REQUEST_APPLICANT_NAME' | translate }}</label>
+        <input id="applicantName" type="text" class="form-control" formControlName="applicantName"
+          [placeholder]="'ENTER_REQUEST_APPLICANT_NAME' | translate" />
+        <div *ngIf="submitted && f['applicantName'].errors" class="text-danger">
+          {{ 'REQUEST_APPLICANT_NAME_IS_REQUIRED' | translate }}
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4 mb-3">
+        <label for="relationshipToPatient" class="form-label">{{ 'RELATIONSHIP_TO_PATIENT' | translate }}</label>
+        <input id="relationshipToPatient" type="text" class="form-control"
+          formControlName="relationshipToPatient" [placeholder]="'ENTER_RELATIONSHIP_TO_PATIENT' | translate" />
+        <div *ngIf="submitted && f['relationshipToPatient'].errors" class="text-danger">
+          {{ 'RELATIONSHIP_TO_PATIENT_IS_REQUIRED' | translate }}
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 mb-3">
+        <label for="reportPurpose" class="form-label">{{ 'REPORT_PURPOSE' | translate }}</label>
+        <input id="reportPurpose" type="text" class="form-control" formControlName="reportPurpose"
+          [placeholder]="'ENTER_REPORT_PURPOSE' | translate" />
+        <div *ngIf="submitted && f['reportPurpose'].errors" class="text-danger">
+          {{ 'REPORT_PURPOSE_IS_REQUIRED' | translate }}
+        </div>
+      </div>
+
+      <div class="col-12 mb-3">
+        <label for="medicalReportDescription" class="form-label">{{ 'DESCRIPTION' | translate }}</label>
+        <textarea id="medicalReportDescription" class="form-control" rows="3"
+          formControlName="description" [placeholder]="'ENTER_DESCRIPTION' | translate"></textarea>
+        <div *ngIf="submitted && f['description'].errors" class="text-danger">
+          {{ 'DESCRIPTION_IS_REQUIRED' | translate }}
+        </div>
+      </div>
+
+      <div class="col-12 mb-3">
+        <div class="declaration-row" [attr.dir]="isArabicLanguage ? 'rtl' : 'ltr'">
+          <input id="declarationAcceptance" type="checkbox" class="declaration-checkbox"
+            formControlName="declarationAcceptance" />
+          <label for="declarationAcceptance" class="declaration-label"
+            [attr.dir]="isArabicLanguage ? 'rtl' : 'ltr'">
+            {{ 'MEDICAL_REPORT_DECLARATION' | translate }}
+          </label>
+        </div>
+        <div *ngIf="submitted && f['declarationAcceptance'].errors" class="text-danger"
+          [attr.dir]="isArabicLanguage ? 'rtl' : 'ltr'">
+          {{ 'MEDICAL_REPORT_DECLARATION_IS_REQUIRED' | translate }}
+        </div>
+      </div>
+    </div>
+
     <div class="row" *ngIf="selectedRequestType === 'companion'">
       <div class="col-12 col-md-3 mb-3">
         <label for="companionName" class="form-label">  {{ 'COMPANION_NAME' | translate }}</label>
@@ -110,7 +177,7 @@
           id="dob"
           class="form-control"
           formControlName="dob"
-           placeholder="{{ 'ENTER_PHONE_NUMBER' | translate }}"
+          [placeholder]="'ENTER_DOB' | translate"
         />
           <div *ngIf="submitted && f['dob'].errors" class="text-danger">
       <div *ngIf="f['dob'].errors['required']">
@@ -139,8 +206,8 @@
       </div> -->
     </div>
 
-    <!-- ✅ Description (only for medical) -->
-    <div class="row mb-3 mt-1" *ngIf="showDescription">
+    <!-- Description for companion and hospitalization requests -->
+    <div class="row mb-3 mt-1" *ngIf="showDescription && !showMedicalReportFields">
       <div class="col-12">
         <label for="description" class="form-label">{{ 'DESCRIPTION1' | translate }}</label>
         <textarea
@@ -175,7 +242,6 @@
 
             </div>
           </div>
-        </form>
       </div>
     </div>
   </section>

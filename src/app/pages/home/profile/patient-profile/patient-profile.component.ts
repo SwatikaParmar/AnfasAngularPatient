@@ -7,9 +7,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-patient-profile',
-  templateUrl: './patient-profile.component.html',
-  styleUrls: ['./patient-profile.component.css']
+    selector: 'app-patient-profile',
+    templateUrl: './patient-profile.component.html',
+    styleUrls: ['./patient-profile.component.css'],
+    standalone: false
 })
 export class PatientProfileComponent implements OnInit {
   page: number = 0;

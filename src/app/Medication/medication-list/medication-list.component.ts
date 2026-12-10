@@ -6,9 +6,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-medication-list',
-  templateUrl: './medication-list.component.html',
-  styleUrls: ['./medication-list.component.css']
+    selector: 'app-medication-list',
+    templateUrl: './medication-list.component.html',
+    styleUrls: ['./medication-list.component.css'],
+    standalone: false
 })
 export class MedicationListComponent {
  page: number = 0;

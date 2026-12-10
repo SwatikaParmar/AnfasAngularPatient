@@ -6,9 +6,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 import { Location } from '@angular/common';
 @Component({
-  selector: 'app-doctor-profile',
-  templateUrl: './doctor-profile.component.html',
-  styleUrls: ['./doctor-profile.component.css']
+    selector: 'app-doctor-profile',
+    templateUrl: './doctor-profile.component.html',
+    styleUrls: ['./doctor-profile.component.css'],
+    standalone: false
 })
 export class DoctorProfileComponent {
 

@@ -6,9 +6,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-educational-material',
-  templateUrl: './educational-material.component.html',
-  styleUrls: ['./educational-material.component.css']
+    selector: 'app-educational-material',
+    templateUrl: './educational-material.component.html',
+    styleUrls: ['./educational-material.component.css'],
+    standalone: false
 })
 export class EducationalMaterialComponent {
  page: number = 0;

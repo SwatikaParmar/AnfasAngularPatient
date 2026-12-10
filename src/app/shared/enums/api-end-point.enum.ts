@@ -23,6 +23,7 @@ export enum ApiEndPoint {
     bookAppointment = "api/User/CreateAppointment",
     medication = "api/User/GetAllMedications",
     requestType = "api/User/GetAllRequestTypes",
+    medicalReportTypes = "api/User/GetMedicalReportTypes",
     requestList = "api/User/GetAllRequests",
     healthTracker = "api/User/GetHealthRecordsByType",
     xray = "api/User/GetXrayReports",

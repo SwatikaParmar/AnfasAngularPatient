@@ -7,9 +7,10 @@ import { SafeHtml } from '@angular/platform-browser';
 import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
-  selector: 'app-terms-condition',
-  templateUrl: './terms-condition.component.html',
-  styleUrls: ['./terms-condition.component.css']
+    selector: 'app-terms-condition',
+    templateUrl: './terms-condition.component.html',
+    styleUrls: ['./terms-condition.component.css'],
+    standalone: false
 })
 export class TermsConditionComponent {
   aboutUsContent: any;

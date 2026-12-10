@@ -19,9 +19,10 @@ export enum VisitSectionType {
 }
 
 @Component({
-  selector: 'app-layouts',
-  templateUrl: './layouts.component.html',
-  styleUrls: ['./layouts.component.css'],
+    selector: 'app-layouts',
+    templateUrl: './layouts.component.html',
+    styleUrls: ['./layouts.component.css'],
+    standalone: false
 })
 export class LayoutsComponent {
   show: boolean = false;

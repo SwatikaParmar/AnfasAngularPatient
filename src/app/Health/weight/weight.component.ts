@@ -8,9 +8,10 @@ import { Location } from '@angular/common';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-weight',
-  templateUrl: './weight.component.html',
-  styleUrls: ['./weight.component.css']
+    selector: 'app-weight',
+    templateUrl: './weight.component.html',
+    styleUrls: ['./weight.component.css'],
+    standalone: false
 })
 export class WeightComponent {
   page: number = 0;

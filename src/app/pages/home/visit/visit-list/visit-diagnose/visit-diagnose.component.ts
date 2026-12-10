@@ -7,9 +7,10 @@ import { environment } from 'src/environments/environment';
 import { Location } from '@angular/common';
 
 @Component({
-  selector: 'app-visit-diagnose',
-  templateUrl: './visit-diagnose.component.html',
-  styleUrls: ['./visit-diagnose.component.css']
+    selector: 'app-visit-diagnose',
+    templateUrl: './visit-diagnose.component.html',
+    styleUrls: ['./visit-diagnose.component.css'],
+    standalone: false
 })
 export class VisitDiagnoseComponent {
  pdfUrl: string = '';

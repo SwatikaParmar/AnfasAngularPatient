@@ -5,9 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-doctor-education',
-  templateUrl: './doctor-education.component.html',
-  styleUrls: ['./doctor-education.component.css']
+    selector: 'app-doctor-education',
+    templateUrl: './doctor-education.component.html',
+    styleUrls: ['./doctor-education.component.css'],
+    standalone: false
 })
 export class DoctorEducationComponent {
  page: number = 0;

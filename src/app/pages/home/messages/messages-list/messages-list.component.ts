@@ -5,9 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-messages-list',
-  templateUrl: './messages-list.component.html',
-  styleUrls: ['./messages-list.component.css']
+    selector: 'app-messages-list',
+    templateUrl: './messages-list.component.html',
+    styleUrls: ['./messages-list.component.css'],
+    standalone: false
 })
 export class MessagesListComponent {
   page: number = 0;

@@ -5,9 +5,10 @@ import { ToastrService } from 'ngx-toastr';
 import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-visit-list',
-  templateUrl: './visit-list.component.html',
-  styleUrls: ['./visit-list.component.css']
+    selector: 'app-visit-list',
+    templateUrl: './visit-list.component.html',
+    styleUrls: ['./visit-list.component.css'],
+    standalone: false
 })
 export class VisitListComponent {
   page: number = 0;

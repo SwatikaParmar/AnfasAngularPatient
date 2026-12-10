@@ -8,9 +8,10 @@ import { LanguageSwitcherServiceService } from 'src/app/shared/services/language
 import { ContentService } from 'src/app/shared/services/content.service';
 import { Location } from '@angular/common';
 @Component({
-  selector: 'app-complaint-form',
-  templateUrl: './complaint-form.component.html',
-  styleUrls: ['./complaint-form.component.css']
+    selector: 'app-complaint-form',
+    templateUrl: './complaint-form.component.html',
+    styleUrls: ['./complaint-form.component.css'],
+    standalone: false
 })
 export class ComplaintFormComponent {
   complaintForm!: FormGroup;

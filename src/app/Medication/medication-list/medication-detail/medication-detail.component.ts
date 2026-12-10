@@ -7,9 +7,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-medication-detail',
-  templateUrl: './medication-detail.component.html',
-  styleUrls: ['./medication-detail.component.css']
+    selector: 'app-medication-detail',
+    templateUrl: './medication-detail.component.html',
+    styleUrls: ['./medication-detail.component.css'],
+    standalone: false
 })
 export class MedicationDetailComponent {
 detail: any;

@@ -5,9 +5,10 @@ import { AuthService } from 'src/app/shared/services/auth.service';
 import { ContentService } from 'src/app/shared/services/content.service';
 
 @Component({
-  selector: 'app-otp',
-  templateUrl: './otp.component.html',
-  styleUrls: ['./otp.component.css']
+    selector: 'app-otp',
+    templateUrl: './otp.component.html',
+    styleUrls: ['./otp.component.css'],
+    standalone: false
 })
 export class OtpComponent {
   
@@ -30,8 +31,8 @@ constructor(
   ) {}
 
 
-  onOtpChange(otp: string) {
-    this.otp = otp;
+  onOtpChange(otp: string | null) {
+    this.otp = otp ?? '';
     this.error = ''; // clear error on input
   }
 

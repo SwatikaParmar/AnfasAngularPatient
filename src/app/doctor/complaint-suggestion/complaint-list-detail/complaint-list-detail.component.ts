@@ -7,9 +7,10 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { ToastrService } from 'ngx-toastr';
 
 @Component({
-  selector: 'app-complaint-list-detail',
-  templateUrl: './complaint-list-detail.component.html',
-  styleUrls: ['./complaint-list-detail.component.css']
+    selector: 'app-complaint-list-detail',
+    templateUrl: './complaint-list-detail.component.html',
+    styleUrls: ['./complaint-list-detail.component.css'],
+    standalone: false
 })
 export class ComplaintListDetailComponent {
  rootUrl: any;

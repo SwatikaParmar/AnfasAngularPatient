@@ -7,9 +7,10 @@ import { environment } from 'src/environments/environment';
 import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 @Component({
-  selector: 'app-doctor-records',
-  templateUrl: './doctor-records.component.html',
-  styleUrls: ['./doctor-records.component.css']
+    selector: 'app-doctor-records',
+    templateUrl: './doctor-records.component.html',
+    styleUrls: ['./doctor-records.component.css'],
+    standalone: false
 })
 export class DoctorRecordsComponent {
  page: number = 0;

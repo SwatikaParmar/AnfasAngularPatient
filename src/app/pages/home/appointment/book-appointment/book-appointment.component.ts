@@ -20,9 +20,10 @@ import { environment } from 'src/environments/environment';
 
 
 @Component({
-  selector: 'app-book-appointment',
-  templateUrl: './book-appointment.component.html',
-  styleUrls: ['./book-appointment.component.css']
+    selector: 'app-book-appointment',
+    templateUrl: './book-appointment.component.html',
+    styleUrls: ['./book-appointment.component.css'],
+    standalone: false
 })
 export class BookAppointmentComponent {
   @ViewChild('calendar') calendar!: MatCalendar<Date>;

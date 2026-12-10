@@ -7,9 +7,10 @@ import { ContentService } from 'src/app/shared/services/content.service';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-xray-detail',
-  templateUrl: './xray-detail.component.html',
-  styleUrls: ['./xray-detail.component.css']
+    selector: 'app-xray-detail',
+    templateUrl: './xray-detail.component.html',
+    styleUrls: ['./xray-detail.component.css'],
+    standalone: false
 })
 export class XrayDetailComponent {
 detail: any;
