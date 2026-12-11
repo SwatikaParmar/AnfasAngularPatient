@@ -15,12 +15,14 @@ import { AppComponent } from './app.component';
 import { MaintenanceComponent } from './maintenance/maintenance.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { JwtInterceptor } from './shared/helpers/jwt.interceptor';
+import { LoadingInterceptor } from './shared/helpers/loading.interceptor';
 import { MessagingService } from './shared/services/messaging-service';
 
 @NgModule({
   declarations: [AppComponent, MaintenanceComponent, PrivacyPolicyComponent],
   imports: [
     BrowserModule,
+    AsyncPipe,
     AppRoutingModule,
     BrowserAnimationsModule,
     NgxSpinnerModule,
@@ -47,6 +49,11 @@ import { MessagingService } from './shared/services/messaging-service';
     MessagingService,
     AsyncPipe,
     DatePipe,
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: LoadingInterceptor,
+      multi: true,
+    },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: JwtInterceptor,

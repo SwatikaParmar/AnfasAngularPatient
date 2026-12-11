@@ -1,4 +1,13 @@
 <div [attr.dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'">
     <router-outlet></router-outlet>
-    <ngx-spinner type="ball-scale-multiple" color = "black"><p style="color: black" > Loading... </p></ngx-spinner>
+    <div class="anfas-loading-overlay" *ngIf="loadingService.loading$ | async" role="status" aria-live="polite" aria-label="Loading">
+      <div class="anfas-loader">
+        <div class="anfas-loader-logo">
+          <img src="assets/images/logo-dashboard.png" alt="Anfas">
+        </div>
+        <div class="anfas-loader-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
   </div>

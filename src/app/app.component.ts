@@ -3,6 +3,7 @@ import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { LanguageSwitcherServiceService } from './shared/services/language-switcher.service.service';
 import { MessagingService } from './shared/services/messaging-service';
+import { LoadingService } from './shared/services/loading.service';
 
 @Component({
     selector: 'app-root',
@@ -19,6 +20,7 @@ export class AppComponent {
     private translateService: TranslateService,
     private languageService: LanguageSwitcherServiceService,
     private router: Router,
+    public loadingService: LoadingService,
       private messagingService: MessagingService,
   ) {
     this.translateService.setFallbackLang(this.currentLanguage);
