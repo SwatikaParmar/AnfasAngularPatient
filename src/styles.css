@@ -1,1 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Keep view and edit actions consistent across patient and doctor lists. */
+table i.fa-eye,
+table i.fa-pencil,
+table i.fa-pen,
+table i.fa-edit {
+  color: #726641 !important;
+}
