@@ -6,18 +6,15 @@
         <div class="flex mb-2 items-center ml-1">
           <button
             class="back-btn-left-circle flex items-center justify-center w-7 h-7 rounded-full mr-3 text-white"
-            (click)="backClicked()"
-          >
+            (click)="backClicked()">
             <i
               class="fas fa-arrow-left"
-              style="font-size: 13px; text-align: center; color: black"
-            ></i>
+              style="font-size: 13px; text-align: center; color: black"></i>
           </button>
 
           <h1
             class="text-lg font-semibold ml-3"
-            style="font-size: 25px; color: #726641"
-          >
+            style="font-size: 25px; color: #726641">
             {{ 'FIND_A_DOCTOR' | translate }}
           </h1>
         </div>
@@ -30,8 +27,7 @@
             <!-- 🔍 Search -->
             <div class="flex justify-between items-center mb-4">
               <div
-                class="flex items-center border border-goldenlight px-3 py-1 ml-3 rounded-full shadow-sm focus-within:ring"
-              >
+                class="flex items-center border border-goldenlight px-3 py-1 ml-3 rounded-full shadow-sm focus-within:ring">
                 <input
                   type="text"
                   placeholder="{{ 'FIND_A_DOCTOR' | translate }}"
@@ -62,8 +58,7 @@
       class="nav-link"
       [class.active]="selectedTab === 'All'"
       (click)="onTabChange('All')"
-      type="button"
-    >
+      type="button">
       {{ 'All' | translate }}
     </button>
   </li>
@@ -75,8 +70,7 @@
       (click)="onTabChange('Family Consultation Clinic')"
       type="button"
     >
-      {{ 'FAMILY_CONSULTATION_CLINIC' | translate }}
-    </button>
+      {{ 'FAMILY_CONSULTATION_CLINIC' | translate }}</button>
   </li>
 
   <li class="nav-item" role="presentation">
